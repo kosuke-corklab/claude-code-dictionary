@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code 用語集 | 非エンジニアのための解説辞典</title>
+  <meta name="description" content="Claude Code を使うときの「これ何？」をやさしく解説。非エンジニア向け用語集。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       Design Tokens
+    ============================================================ */
+    :root {
+      --accent:         #D97706;
+      --accent-light:   #F59E0B;
+      --accent-bg:      #FFF7ED;
+      --accent-border:  #FDE68A;
+      --accent-dark:    #92400E;
+      --text-primary:   #1F2937;
+      --text-secondary: #6B7280;
+      --text-muted:     #9CA3AF;
+      --bg:             #FFFFFF;
+      --card-bg:        #FFFFFF;
+      --border:         #F3F4F6;
+      --border-hover:   #FDE68A;
+      --shadow-sm:      0 1px 4px rgba(0,0,0,0.06);
+      --shadow-md:      0 4px 12px rgba(217,119,6,0.15);
+      --font-display:   'Syne', sans-serif;
+      --font-body:      'Noto Sans JP', sans-serif;
+      --radius:         10px;
+      --radius-lg:      16px;
+      --transition:     0.2s ease;
+      --max-width:      1120px;
+    }
+
+    /* ============================================================
+       Reset & Base
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+
+    /* ============================================================
+       Header
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .logo-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .logo-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       Hero
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--accent-bg) 0%, #FFFBEB 100%);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: var(--accent-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       Search + Filter
+    ============================================================ */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+    }
+    .search-section {
+      background: var(--accent-bg);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 20px 24px 24px;
+    }
+    .search-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+    .search-bar { width: 100%; max-width: 520px; }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg);
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1.5px solid #E5E7EB;
+      border-radius: 20px;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       Cards Section
+    ============================================================ */
+    .cards-section {
+      padding: 24px;
+      min-height: 60vh;
+    }
+    .cards-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .cards-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .cards-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .carousel-nav { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #E5E7EB;
+      background: var(--bg);
+      font-size: 16px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-indicator { font-size: 12px; color: var(--text-muted); min-width: 40px; text-align: center; }
+
+    /* Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 767px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 479px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Term Card */
+    .term-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .term-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-cat {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .card-level {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .card-level.beginner     { background: #DCFCE7; color: #166534; }
+    .card-level.intermediate { background: #FEF3C7; color: #92400E; }
+    .card-level.advanced     { background: #FEE2E2; color: #991B1B; }
+    .card-term {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .card-def {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .card-analogy {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 7px 10px;
+      margin-top: auto;
+    }
+    .analogy-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+    .analogy-text {
+      font-size: 11px;
+      color: #78350F;
+      line-height: 1.55;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .empty-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    /* ============================================================
+       Footer
+    ============================================================ */
+    .site-footer {
+      background: #F9FAFB;
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .footer-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       Mobile header adjustments
+    ============================================================ */
+    @media (max-width: 540px) {
+      .header-nav { display: none; }
+      .header-inner { padding: 12px 16px; }
+      .search-section { padding: 16px; }
+      .cards-section { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon" aria-hidden="true">🤖</div>
+        <div>
+          <span class="logo-name">Claude Code 用語集</span>
+          <span class="logo-sub">非エンジニアのための解説辞典</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="外部リンク">
+        <a href="https://x.com" target="_blank" rel="noopener" class="nav-link">X</a>
+        <a href="https://note.com" target="_blank" rel="noopener" class="nav-link">note</a>
+        <a href="mailto:contact@example.com" class="nav-link">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">FOR NON-ENGINEERS</span>
+      <h1 class="hero-title">
+        Claude Code の<em>むずかしい言葉</em>、<br>
+        やさしく解説します
+      </h1>
+      <p class="hero-sub">エンジニアじゃなくても大丈夫。日本語でわかりやすく説明します。</p>
+    </div>
+  </section>
+
+  <!-- Search + Filter -->
+  <section class="search-section">
+    <div class="search-inner">
+      <div class="search-bar">
+        <label for="search-input" class="sr-only">用語を検索</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="🔍  用語を検索...（例：トークン、MCP）"
+          aria-label="用語を検索"
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-bar" role="group" aria-label="カテゴリフィルター">
+        <button class="filter-btn active" data-category="all"         aria-pressed="true" >すべて</button>
+        <button class="filter-btn"        data-category="basics"      aria-pressed="false">🖥 基本概念</button>
+        <button class="filter-btn"        data-category="claude-code" aria-pressed="false">⚡ Claude Code</button>
+        <button class="filter-btn"        data-category="ai"          aria-pressed="false">🧠 AI概念</button>
+        <button class="filter-btn"        data-category="mcp"         aria-pressed="false">🔗 MCP・エージェント</button>
+        <button class="filter-btn"        data-category="workflow"    aria-pressed="false">⚙️ ワークフロー</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card Area -->
+  <main id="main-content" class="cards-section">
+    <div class="cards-inner">
+      <div class="cards-meta">
+        <span id="cards-count" class="cards-count"></span>
+        <div class="carousel-nav" aria-label="ページナビゲーション">
+          <button id="btn-prev" class="nav-btn" aria-label="前のページ" disabled>‹</button>
+          <span id="page-indicator" class="page-indicator"></span>
+          <button id="btn-next" class="nav-btn" aria-label="次のページ">›</button>
+        </div>
+      </div>
+      <div id="cards-grid" class="cards-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>🔍 「<span id="empty-query"></span>」に一致する用語が見つかりませんでした。</p>
+        <p class="empty-sub">別のキーワードをお試しください。</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-text">© 2026 Claude Code 用語集 | 非エンジニアのための Claude Code ガイド</p>
+    </div>
+  </footer>
+
+  <script>
+    const CARDS_PER_PAGE = 9;
+
+    const CATEGORY_LABELS = {
+      'basics':      '🖥 基本概念',
+      'claude-code': '⚡ Claude Code',
+      'ai':          '🧠 AI概念',
+      'mcp':         '🔗 MCP・エージェント',
+      'workflow':    '⚙️ ワークフロー',
+    };
+
+    const LEVEL_LABELS = {
+      beginner:     '初級',
+      intermediate: '中級',
+      advanced:     '上級',
+    };
+
+    const terms = [
+      // --- 🖥 基本概念 (16件) ---
+      { id:  1, term: 'ターミナル / CLI',              category: 'basics',      level: 'beginner',     definition: '文字を入力してパソコンを操作するための黒い画面のこと。CLIは「Command Line Interface」の略。',                                                                         analogy: 'スマホの音声アシスタントの「テキスト版」。「OK Google」を声の代わりに文字で打ち込むイメージ。' },
+      { id:  2, term: 'コマンド',                      category: 'basics',      level: 'beginner',     definition: 'ターミナルに入力するパソコンへの「命令文」のこと。一行で動作を指示する。',                                                                                              analogy: 'レストランで注文する「注文」そのもの。「ハンバーグをください」に相当する指示。' },
+      { id:  3, term: 'API',                           category: 'basics',      level: 'beginner',     definition: 'アプリとアプリをつなぐ「接続口」のこと。Application Programming Interface の略。',                                                                                   analogy: 'コンセントとプラグの関係。統一された形があるから、何でも接続できる。' },
+      { id:  4, term: 'API キー',                      category: 'basics',      level: 'beginner',     definition: 'サービスを使うための「合言葉」となる文字列。これがないとAPIに接続できない。',                                                                                          analogy: 'マンションのオートロック暗証番号。持っている人だけが中に入れる。' },
+      { id:  5, term: 'パス（ファイルパス）',          category: 'basics',      level: 'beginner',     definition: 'ファイルの住所のこと。「どのフォルダのどのファイルか」を示す文字列。',                                                                                                  analogy: '住所「東京都〇〇区〇〇町1-2-3」と同じ。場所を一意に特定できる。' },
+      { id:  6, term: 'ディレクトリ',                  category: 'basics',      level: 'beginner',     definition: 'フォルダのこと。ファイルをまとめて整理する入れ物。プログラムの世界ではフォルダをディレクトリと呼ぶ。',                                                                  analogy: '本棚の「引き出し」。中にファイル（本）をしまって整理する。' },
+      { id:  7, term: 'Git',                           category: 'basics',      level: 'intermediate', definition: 'ファイルの変更履歴を管理するツール。「いつ・誰が・何を変えたか」を記録できる。',                                                                                        analogy: 'Wordの「変更履歴」機能の超強力版。過去の状態にいつでも戻れる。' },
+      { id:  8, term: 'デプロイ',                      category: 'basics',      level: 'beginner',     definition: '作ったものをインターネット上で公開・稼働させること。「本番環境に出す」とも言う。',                                                                                      analogy: '料理を完成させてお客さんのテーブルに出すこと。「提供する」がデプロイ。' },
+      { id:  9, term: 'リポジトリ',                    category: 'basics',      level: 'beginner',     definition: 'プロジェクトのファイル一式とその変更履歴をまとめて保管する場所。GitHubなどに置く。',                                                                                    analogy: 'プロジェクトの「引き出し付き本棚」。中身と変更履歴が全部入っている。' },
+      { id: 10, term: 'マークダウン',                  category: 'basics',      level: 'beginner',     definition: '記号を使って文章に見出しや太字などの書式をつける書き方のルール。.md ファイルで使う。',                                                                                  analogy: 'SNSで「**太字**」と書くと太字になるアレの本格版。覚えれば誰でも使える。' },
+      { id: 11, term: 'WSL',                           category: 'basics',      level: 'intermediate', definition: 'Windows Subsystem for Linux の略。Windows上でLinux環境を動かす仕組み。Claude Code の動作に必要な場合がある。',                                                       analogy: 'Windowsというお店の中に、Linuxという別のお店をそのまま出店するようなイメージ。' },
+      { id: 12, term: 'ブランチ',                      category: 'basics',      level: 'intermediate', definition: 'Gitの機能で、本線のコードから分岐して独立した作業ができる仕組み。',                                                                                                    analogy: '木の幹から伸びる枝。枝で作業して、問題なければ幹に合流させる。' },
+      { id: 13, term: 'コミット',                      category: 'basics',      level: 'beginner',     definition: '変更内容をGitに「保存する」こと。スナップショットを記録するイメージ。',                                                                                                analogy: 'ゲームのセーブポイント。いつでもここに戻ってこられる状態を作る。' },
+      { id: 14, term: 'プルリクエスト',                category: 'basics',      level: 'intermediate', definition: '自分のブランチの変更を本線に取り込んでほしいと依頼すること。GitHubで行う。',                                                                                            analogy: '「私の変更を採用してください」という提案書。レビューを経て承認されたら合流する。' },
+      { id: 15, term: '環境変数',                      category: 'basics',      level: 'intermediate', definition: 'プログラムが使う設定値を、コードの外に保存しておく仕組み。APIキーなど秘密の情報を管理するのに使う。',                                                                    analogy: '調理前に「塩加減：少なめ」と設定しておくようなもの。コードを変えずに動作を調整できる。' },
+      { id: 16, term: 'IDE（統合開発環境）',           category: 'basics',      level: 'beginner',     definition: 'コードを書く・実行する・デバッグするなどが一つにまとまったソフトウェア。VS Code が有名。',                                                                                analogy: 'Wordが文書作成の「総合ツール」なように、IDEはプログラミングの「総合ツール」。' },
+
+      // --- ⚡ Claude Code 固有 (8件) ---
+      { id: 17, term: 'スラッシュコマンド',            category: 'claude-code', level: 'beginner',     definition: '「/」から始まる特別な命令。/help・/clear・/plan などがある。',                                                                                                        analogy: 'ゲームのチートコードのような「隠しコマンド」。特定の動作を即座に実行できる。' },
+      { id: 18, term: 'CLAUDE.md',                     category: 'claude-code', level: 'beginner',     definition: 'Claude Code に最初から読ませる「説明書ファイル」。プロジェクトのルールや情報を書く。',                                                                                  analogy: '新人バイトへの「引き継ぎノート」。これを読めば Claude がすぐ状況を把握できる。' },
+      { id: 19, term: 'Hooks（フック）',               category: 'claude-code', level: 'intermediate', definition: '特定のイベントが起きたときに自動で実行されるスクリプト。',                                                                                                            analogy: 'ドアを開けたら電気がつく自動センサー。「○○したら自動で△△する」という仕掛け。' },
+      { id: 20, term: 'パーミッション',                category: 'claude-code', level: 'beginner',     definition: 'Claude が何をしてよいか・ダメかを決める許可設定のこと。',                                                                                                              analogy: '子供のゲームの「ペアレンタルコントロール」。何をさせるか親が設定する。' },
+      { id: 21, term: 'メモリ（memory）',              category: 'claude-code', level: 'beginner',     definition: 'Claude Code が過去の会話や情報を記憶して、次回以降も使える仕組み。',                                                                                                  analogy: 'デスクに貼った付箋の「備忘録」。次回作業するときも内容を覚えていてくれる。' },
+      { id: 22, term: '/plan モード',                  category: 'claude-code', level: 'intermediate', definition: '実装する前に計画を立てさせるモード。コードを書かずに方針だけ確認できる。',                                                                                              analogy: '工事を始める前に「設計図を見せて」と言うこと。やり直しを減らせる。' },
+      { id: 23, term: 'settings.json',                 category: 'claude-code', level: 'intermediate', definition: 'Claude Code の動作設定を記述するファイル。許可するコマンドや環境変数などを管理する。',                                                                                  analogy: 'スマホの「設定」アプリ。Claude の動き方をカスタマイズできる。' },
+      { id: 24, term: 'バイパスパーミッション',        category: 'claude-code', level: 'advanced',     definition: '通常の許可確認をスキップして Claude に全権限を与えるモード。慎重な使用が必要。',                                                                                        analogy: '管理者モードで操作するようなもの。便利だが、誤操作のリスクも高まる。' },
+
+      // --- 🧠 AI・LLM 概念 (8件) ---
+      { id: 25, term: 'プロンプト',                    category: 'ai',          level: 'beginner',     definition: 'AIへの「お願い文」のこと。何をしてほしいかを書く文章全体を指す。',                                                                                                    analogy: '部下への「指示書」。詳しく書くほど期待通りの結果が返ってくる。' },
+      { id: 26, term: 'トークン',                      category: 'ai',          level: 'beginner',     definition: 'AIが文章を処理するときの最小単位。日本語だと1〜2文字程度が1トークン。',                                                                                                analogy: '読書のページ数のようなもの。AIが読める・書けるページ数に上限がある。' },
+      { id: 27, term: 'コンテキストウィンドウ',        category: 'ai',          level: 'intermediate', definition: 'AIが一度に「覚えておける」情報量の上限。トークン数で測る。',                                                                                                            analogy: '人間の作業台の広さ。台が広いほど一度にたくさんの書類を並べて作業できる。' },
+      { id: 28, term: 'モデル（Opus/Sonnet/Haiku）',   category: 'ai',          level: 'beginner',     definition: 'Claude の頭脳の種類。Opus が最高性能、Haiku が最速・低コスト、Sonnet がバランス型。',                                                                                 analogy: '車のグレード。高性能モデルは能力が高いが時間とコストがかかる。' },
+      { id: 29, term: 'ハルシネーション',              category: 'ai',          level: 'intermediate', definition: 'AIが事実と異なることを自信満々に答えてしまう現象。',                                                                                                                  analogy: '自信ありげに嘘をつく「ハッタリ」。AIに事実確認をさせるときは注意が必要。' },
+      { id: 30, term: 'ファインチューニング',          category: 'ai',          level: 'advanced',     definition: '既存のAIモデルを特定の用途に合わせて追加学習させること。',                                                                                                              analogy: '料理人が基礎を学んだあと、特定の料理専門に修行を積むこと。' },
+      { id: 31, term: 'RAG（検索拡張生成）',           category: 'ai',          level: 'advanced',     definition: 'AIが回答前に外部データベースを検索し、その情報を参照して答える仕組み。Retrieval Augmented Generation の略。',                                                          analogy: '試験を「暗記」で受けるのではなく「本を見ながら」受けるようにする仕組み。' },
+      { id: 32, term: 'AI駆動開発（バイブコーディング）', category: 'ai',      level: 'beginner',     definition: 'AIと対話しながらソフトウェアを開発するスタイル。コードを自分で書かずにAIに任せる。',                                                                                  analogy: '設計図を描いて職人に渡すイメージ。「こんなものを作って」と頼むだけで動くものができる。' },
+
+      // --- 🔗 MCP・エージェント (7件) ---
+      { id: 33, term: 'MCP',                           category: 'mcp',         level: 'intermediate', definition: 'Model Context Protocol の略。Claude に外部ツールを使わせる仕組み。標準化された接続ルール。',                                                                          analogy: 'Claude に「道具箱」を渡すイメージ。ブラウザやファイルなど外の世界に手が届くようになる。' },
+      { id: 34, term: 'MCP サーバー',                  category: 'mcp',         level: 'intermediate', definition: 'MCPの仕組みで外部ツールを提供するプログラム。Claude はこれを通じて外部機能を利用する。',                                                                                analogy: 'コンビニの「店員さん」。Claude が「〇〇取ってきて」と頼める人を配置する仕組み。' },
+      { id: 35, term: 'エージェント',                  category: 'mcp',         level: 'beginner',     definition: '自律的に判断しながらタスクを進めるAIのこと。人間の指示なしに複数のステップを実行できる。',                                                                              analogy: '「あとはよろしく」と任せられる有能なアシスタント。自分で判断して動く。' },
+      { id: 36, term: 'サブエージェント',              category: 'mcp',         level: 'intermediate', definition: 'メインのエージェントが呼び出す「子」のエージェント。複数の専門エージェントに分業させる。',                                                                                analogy: '部長が各部署のリーダーに仕事を割り振るイメージ。専門家チームを束ねる。' },
+      { id: 37, term: 'ツール（tool）',                category: 'mcp',         level: 'beginner',     definition: 'AIが利用できる機能・能力のこと。ファイル読み書き・Web検索・コード実行などがある。',                                                                                      analogy: 'AIが使える「道具」の一覧。道具が多いほど、できることが増える。' },
+      { id: 38, term: 'オーケストレーション',          category: 'mcp',         level: 'advanced',     definition: '複数のエージェントやツールを組み合わせて、大きなタスクを自動でこなす仕組み。',                                                                                            analogy: 'オーケストラの指揮者が各楽器をまとめるように、複数のAIを連携させること。' },
+      { id: 39, term: 'Claude Code SDK',               category: 'mcp',         level: 'advanced',     definition: 'Claude Code をプログラムから呼び出すための開発キット。自分のアプリにClaude Code を組み込める。',                                                                        analogy: '「Claude Code をパーツとして自分のシステムに組み込む」ための設計図セット。' },
+
+      // --- ⚙️ ワークフロー・設定 (6件) ---
+      { id: 40, term: 'タスク（task）',                category: 'workflow',    level: 'beginner',     definition: 'Claude Code が管理する「やることリスト」の1項目。進行中・完了などの状態を持つ。',                                                                                      analogy: '付箋に書いた「TO DO」リスト。完了したら剥がす（完了にする）。' },
+      { id: 41, term: 'プラン（plan）',                category: 'workflow',    level: 'beginner',     definition: '実装前に Claude Code が作る「作業計画書」。何をどの順番でやるかを示す。',                                                                                              analogy: '旅行前に作る「旅程表」。目的地・順番・必要なものがまとめてある。' },
+      { id: 42, term: 'Worktree（ワークツリー）',      category: 'workflow',    level: 'advanced',     definition: 'Gitの機能で、同じリポジトリを複数の場所で同時に作業できる仕組み。',                                                                                                    analogy: '同じ設計図から複数の試作品を同時に作るイメージ。本番を壊さずに実験できる。' },
+      { id: 43, term: '並列エージェント',              category: 'workflow',    level: 'advanced',     definition: '複数のエージェントが同時並行でタスクをこなす仕組み。作業を分割して高速化できる。',                                                                                        analogy: '工場のライン作業。複数の人が同時に別々の工程を担当して全体を速く完成させる。' },
+      { id: 44, term: 'プロジェクト設定',              category: 'workflow',    level: 'intermediate', definition: 'Claude Code をプロジェクトごとにカスタマイズするための設定ファイル群。CLAUDE.md と settings.json などで構成。',                                                         analogy: 'お店ごとに違う「マニュアル」。同じ Claude でも場所（プロジェクト）によって動き方が変わる。' },
+      { id: 45, term: '自動承認モード',                category: 'workflow',    level: 'intermediate', definition: 'Claude Code の操作をいちいち確認せず自動で実行を許可するモード。効率が上がるが注意も必要。',                                                                              analogy: '「なんでも自動で払う」にしたオートチャージ設定。便利だが予想外の出費に注意。' },
+    ];
+
+    // ---- State ----
+    let activeCategory = 'all';
+    let searchQuery    = '';
+    let currentPage    = 1;
+
+    // ---- Helpers ----
+    function getFiltered() {
+      const q = searchQuery.toLowerCase();
+      return terms.filter(t =>
+        (activeCategory === 'all' || t.category === activeCategory) &&
+        [t.term, t.definition, t.analogy].join(' ').toLowerCase().includes(q)
+      );
+    }
+
+    function getTotalPages(filtered) {
+      return Math.max(1, Math.ceil(filtered.length / CARDS_PER_PAGE));
+    }
+
+    // ---- Card Template ----
+    function cardHTML(t) {
+      const catLabel   = CATEGORY_LABELS[t.category] || t.category;
+      const levelLabel = LEVEL_LABELS[t.level]        || t.level;
+      return `
+        <article class="term-card">
+          <div class="card-meta">
+            <span class="card-cat">${catLabel}</span>
+            <span class="card-level ${t.level}">${levelLabel}</span>
+          </div>
+          <h2 class="card-term">${t.term}</h2>
+          <p class="card-def">${t.definition}</p>
+          <div class="card-analogy">
+            <div class="analogy-label">💡 たとえると…</div>
+            <div class="analogy-text">${t.analogy}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---- Render ----
+    function render() {
+      const filtered   = getFiltered();
+      const totalPages = getTotalPages(filtered);
+      currentPage      = Math.min(currentPage, totalPages);
+
+      const start   = (currentPage - 1) * CARDS_PER_PAGE;
+      const paged   = filtered.slice(start, start + CARDS_PER_PAGE);
+      const grid    = document.getElementById('cards-grid');
+      const empty   = document.getElementById('empty-state');
+      const count   = document.getElementById('cards-count');
+      const pageEl  = document.getElementById('page-indicator');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.hidden   = false;
+        document.getElementById('empty-query').textContent = searchQuery;
+        count.textContent  = '0件の用語';
+        pageEl.textContent = '';
+        btnPrev.disabled   = true;
+        btnNext.disabled   = true;
+        return;
+      }
+
+      empty.hidden       = true;
+      grid.innerHTML     = paged.map(cardHTML).join('');
+      const end          = Math.min(start + CARDS_PER_PAGE, filtered.length);
+      count.textContent  = `${filtered.length}件の用語 • ${start + 1}〜${end}件目を表示`;
+      pageEl.textContent = `${currentPage} / ${totalPages}`;
+      btnPrev.disabled   = currentPage === 1;
+      btnNext.disabled   = currentPage === totalPages;
+    }
+
+    // ---- Pagination Events ----
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (currentPage < getTotalPages(getFiltered())) {
+        currentPage++;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // ---- Category Filter Events ----
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        currentPage    = 1;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const isActive = b.dataset.category === activeCategory;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        render();
+      });
+    });
+
+    // ---- Search Event ----
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value.trim();
+      currentPage = 1;
+      render();
+    });
+
+    // ---- Init ----
+    render();
+  </script>
+</body>
+</html>
